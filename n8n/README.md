@@ -8,6 +8,8 @@ Independent service, not affiliated with Leboncoin.
 
 Follow the [n8n guide](https://docs.n8n.io/integrations/community-nodes/installation/) and install `@filonite/n8n-nodes-filonite`.
 
+Until n8n has verified this package, it can only be installed on a self-hosted n8n that allows unverified packages: set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n. This setting allows every unverified package, not only this one.
+
 ## Credentials
 
 1. Create an account on [filonite.fr](https://filonite.fr) and create an API key.
@@ -43,7 +45,7 @@ The trigger starts your workflow with the new listings found by one monitor. Rea
 
 ## Compatibility
 
-Tested with n8n 2.49.9.
+Tested with n8n 3.8.2 and 2.49.9. The Filonite node was also tested as a tool for an AI agent on 2.49.9.
 
 ## Support
 

@@ -1,6 +1,6 @@
 {
   "name": "@filonite/n8n-nodes-filonite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n nodes for Filonite: search Leboncoin listings, compare asking prices and start a workflow for each new listing. Independent service, not affiliated with Leboncoin.",
   "keywords": ["n8n-community-node-package", "leboncoin", "listings", "filonite"],
   "homepage": "https://filonite.fr/docs/guides/n8n",
