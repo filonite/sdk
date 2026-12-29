@@ -8,6 +8,7 @@ Service indépendant, non affilié à Leboncoin.
 |---|---|---|
 | JavaScript et TypeScript | `npm install filonite` | [js](js/README.md) |
 | Python | `pip install filonite` | [python](python/README.md) |
+| n8n, en anglais | `@filonite/n8n-nodes-filonite` | [n8n](n8n/README.md) |
 
 ## Exemples
 

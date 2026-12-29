@@ -1,0 +1,10 @@
+{
+  "node": "@filonite/n8n-nodes-filonite.filonite",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Data & Storage", "Sales"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://filonite.fr/docs" }],
+    "primaryDocumentation": [{ "url": "https://filonite.fr/docs/guides/n8n" }]
+  }
+}

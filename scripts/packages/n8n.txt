@@ -1,0 +1,15 @@
+package/LICENSE
+package/README.md
+package/dist/credentials/FiloniteApi.credentials.js
+package/dist/icons/filonite.dark.svg
+package/dist/icons/filonite.svg
+package/dist/nodes/Filonite/Filonite.node.js
+package/dist/nodes/Filonite/Filonite.node.json
+package/dist/nodes/Filonite/FiloniteTrigger.node.js
+package/dist/nodes/Filonite/FiloniteTrigger.node.json
+package/dist/nodes/Filonite/data.js
+package/dist/nodes/Filonite/fields.js
+package/dist/nodes/Filonite/lists.js
+package/dist/nodes/Filonite/routes.js
+package/dist/nodes/Filonite/transport.js
+package/package.json

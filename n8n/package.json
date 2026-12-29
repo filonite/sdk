@@ -1,0 +1,37 @@
+{
+  "name": "@filonite/n8n-nodes-filonite",
+  "version": "0.1.0",
+  "description": "n8n nodes for Filonite: search Leboncoin listings, compare asking prices and start a workflow for each new listing. Independent service, not affiliated with Leboncoin.",
+  "keywords": ["n8n-community-node-package", "leboncoin", "listings", "filonite"],
+  "homepage": "https://filonite.fr/docs/guides/n8n",
+  "bugs": { "email": "hello@filonite.fr" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filonite/sdk.git",
+    "directory": "n8n"
+  },
+  "license": "MIT",
+  "author": { "name": "Filonite", "email": "hello@filonite.fr" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "test": "bun test ./test/nodes.check.mts"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/FiloniteApi.credentials.js"],
+    "nodes": ["dist/nodes/Filonite/Filonite.node.js", "dist/nodes/Filonite/FiloniteTrigger.node.js"]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.4",
+    "bun-types": "1.3.13",
+    "eslint": "9.32.0",
+    "n8n-workflow": "3.7.3",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": { "n8n-workflow": "*" },
+  "publishConfig": { "access": "public" }
+}

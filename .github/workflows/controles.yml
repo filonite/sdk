@@ -17,5 +17,6 @@ jobs:
         with:
           bun-version: 1.3.13
       - run: bun test js
+      - run: n8n/check.sh
       - run: python/check.sh
       - run: scripts/build-packages.sh "$RUNNER_TEMP/archives"
