@@ -1,0 +1,72 @@
+name: publier
+on:
+  push:
+    tags: ["js-v*", "python-v*"]
+permissions:
+  contents: read
+jobs:
+  construire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.3.13
+          no-cache: true
+      - name: L'étiquette porte la version du paquet
+        run: |
+          case "$GITHUB_REF_NAME" in
+            js-v*) version="$(jq -r .version js/package.json)" ;;
+            *) version="$(sed -nE 's/^VERSION = "(.*)"$/\1/p' python/src/filonite/_version.py)" ;;
+          esac
+          [ "${GITHUB_REF_NAME#*-v}" = "$version" ]
+      - run: bun test js
+      - run: python/check.sh
+      - run: scripts/build-packages.sh "$RUNNER_TEMP/archives"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: archives
+          path: |
+            ${{ runner.temp }}/archives/js
+            ${{ runner.temp }}/archives/python
+          if-no-files-found: error
+
+  npm:
+    if: startsWith(github.ref_name, 'js-v')
+    needs: construire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: archives
+          path: archives
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm publish --ignore-scripts ./archives/js/*.tgz
+
+  pypi:
+    if: startsWith(github.ref_name, 'python-v')
+    needs: construire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: archives
+          path: archives
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: archives/python

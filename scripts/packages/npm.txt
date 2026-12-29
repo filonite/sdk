@@ -1,0 +1,17 @@
+package/LICENSE
+package/README.md
+package/dist/client.d.ts
+package/dist/client.js
+package/dist/error.d.ts
+package/dist/error.js
+package/dist/index.d.ts
+package/dist/index.js
+package/dist/transport.d.ts
+package/dist/transport.js
+package/dist/types.d.ts
+package/dist/types.js
+package/dist/version.d.ts
+package/dist/version.js
+package/dist/webhook.d.ts
+package/dist/webhook.js
+package/package.json

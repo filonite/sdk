@@ -1,0 +1,13 @@
+dist-info/METADATA
+dist-info/RECORD
+dist-info/WHEEL
+dist-info/licenses/LICENSE
+filonite/__init__.py
+filonite/_client.py
+filonite/_error.py
+filonite/_routes.py
+filonite/_transport.py
+filonite/_version.py
+filonite/_webhook.py
+filonite/py.typed
+filonite/types.py

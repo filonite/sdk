@@ -1,0 +1,28 @@
+{
+  "cases": [
+    { "name": "lecture gratuite : coupure puis succès", "call": "getMe", "replies": ["perdue", 200], "requests": 2, "result": "ok", "waits": [[1, 1.25]] },
+    { "name": "lecture payante : même clé après une coupure", "call": "searchListings", "replies": ["perdue", 200], "requests": 2, "result": "ok", "waits": [[1, 1.25]] },
+    { "name": "lecture payante : 502 du proxy, puis requête encore en cours", "call": "searchListings", "replies": [502, [409, "OPERATION_IN_PROGRESS"], 200], "requests": 3, "result": "ok", "waits": [[1, 1.25], [3, 3.75]] },
+    { "name": "deux relances au plus", "call": "searchListings", "replies": [504, 504, 504, 200], "requests": 3, "result": "HTTP_504", "waits": [[1, 1.25], [3, 3.75]] },
+    { "name": "52x du tunnel", "call": "getMe", "replies": [522, 200], "requests": 2, "result": "ok", "waits": [[1, 1.25]] },
+    { "name": "réponse illisible : relancée avec la même clé", "call": "searchListings", "replies": ["illisible", 200], "requests": 2, "result": "ok", "waits": [[1, 1.25]] },
+    { "name": "Retry-After respecté", "call": "searchListings", "replies": [[429, "RATE_LIMITED", 7], 200], "requests": 2, "result": "ok", "waits": [[7, 7]] },
+    { "name": "Retry-After trop long : erreur rendue tout de suite", "call": "searchListings", "replies": [[429, "DAILY_LISTING_CAP_REACHED", 3600], 200], "requests": 1, "result": "DAILY_LISTING_CAP_REACHED", "waits": [] },
+    { "name": "recherches trop nombreuses", "call": "searchListings", "replies": [[503, "SEARCH_BUSY", 1], 200], "requests": 2, "result": "ok", "waits": [[1, 1]] },
+    { "name": "collecte dégradée : jamais relancée", "call": "searchListings", "replies": [[503, "SEARCH_DEGRADED"], 200], "requests": 1, "result": "SEARCH_DEGRADED", "waits": [] },
+    { "name": "création d'un radar : même clé", "call": "createMonitor", "replies": ["perdue", [409, "MONITOR_CONFLICT"], 201], "requests": 3, "result": "ok", "waits": [[1, 1.25], [3, 3.75]] },
+    { "name": "trop de radars créés : jamais relancé", "call": "createMonitor", "replies": [[429, "MONITOR_CREATION_RATE_LIMITED"], 201], "requests": 1, "result": "MONITOR_CREATION_RATE_LIMITED", "waits": [] },
+    { "name": "plus de place pour un radar : jamais relancé", "call": "createMonitor", "replies": [[503, "MONITOR_CAPACITY_REACHED"], 201], "requests": 1, "result": "MONITOR_CAPACITY_REACHED", "waits": [] },
+    { "name": "crédits épuisés : jamais relancé", "call": "searchListings", "replies": [[402, "INSUFFICIENT_CREDITS"], 200], "requests": 1, "result": "INSUFFICIENT_CREDITS", "waits": [] },
+    { "name": "ajout d'un webhook : coupure rendue, le secret serait perdu", "call": "registerWebhook", "replies": ["perdue", 200], "requests": 1, "result": "NETWORK_ERROR", "waits": [] },
+    { "name": "ajout d'un webhook : 503 non relancé", "call": "registerWebhook", "replies": [503, 201], "requests": 1, "result": "HTTP_503", "waits": [] },
+    { "name": "ajout d'un webhook : 429 relancé", "call": "registerWebhook", "replies": [[429, "RATE_LIMITED", 2], 201], "requests": 2, "result": "ok", "waits": [[2, 2]] },
+    { "name": "changement de secret : coupure rendue", "call": "rotateWebhookSecret", "replies": ["perdue", 200], "requests": 1, "result": "NETWORK_ERROR", "waits": [] },
+    { "name": "essai d'un webhook : limite de l'heure", "call": "testWebhook", "replies": [[429, "WEBHOOK_TEST_RATE_LIMITED"], 202], "requests": 1, "result": "WEBHOOK_TEST_RATE_LIMITED", "waits": [] },
+    { "name": "webhook déjà supprimé par la requête perdue", "call": "deleteWebhook", "replies": ["perdue", [404, "WEBHOOK_NOT_FOUND"]], "requests": 2, "result": "ok", "waits": [[1, 1.25]] },
+    { "name": "webhook inconnu", "call": "deleteWebhook", "replies": [[404, "WEBHOOK_NOT_FOUND"]], "requests": 1, "result": "WEBHOOK_NOT_FOUND", "waits": [] },
+    { "name": "webhook inconnu après un 429", "call": "deleteWebhook", "replies": [[429, "RATE_LIMITED", 1], [404, "WEBHOOK_NOT_FOUND"]], "requests": 2, "result": "WEBHOOK_NOT_FOUND", "waits": [[1, 1]] },
+    { "name": "modification d'un radar : coupure relancée", "call": "updateMonitor", "replies": ["perdue", 200], "requests": 2, "result": "ok", "waits": [[1, 1.25]] },
+    { "name": "redirection refusée", "call": "getMe", "replies": ["redirection", 200], "requests": 1, "result": "REDIRECT_REFUSED", "waits": [] }
+  ]
+}

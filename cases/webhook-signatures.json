@@ -1,0 +1,207 @@
+{
+  "now": 1798538400,
+  "cases": [
+    {
+      "name": "envoi valable",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": true
+    },
+    {
+      "name": "rotation : ancien secret",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,DgQLyhMZASG1ziCh3/Pcv+UvgM/rngXWym2pl7cLysE= v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": true
+    },
+    {
+      "name": "rotation : nouveau secret",
+      "secret": "whsec_YXV0cmUtc2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ=",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,DgQLyhMZASG1ziCh3/Pcv+UvgM/rngXWym2pl7cLysE= v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": true
+    },
+    {
+      "name": "il y a 5 minutes",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538100",
+        "Webhook-Signature": "v1,+0yhGiVzX6hMEklLL5xWWs2yg+mKZqA1waOiQkc6ZDU="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": true
+    },
+    {
+      "name": "il y a plus de 5 minutes",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538099",
+        "Webhook-Signature": "v1,Mu7QxZ7Zl85paD+K5moHmcfeeN7bTUBSNgZS5nC6qLI="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "dans plus de 5 minutes",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538701",
+        "Webhook-Signature": "v1,oYaHOBnnX982gppQDUPyZq8qUyJnsSC3Vb61sdSRjsY="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "autre secret",
+      "secret": "whsec_YXV0cmUtc2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ=",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "corps modifié",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 251 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "identifiant modifié",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-2",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "sans en-tête",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {},
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "heure illisible",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "hier",
+        "Webhook-Signature": "v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "signature illisible",
+      "secret": "whsec_c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,é v2,abc"
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "secret vide",
+      "secret": "",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,9DVrU6/f/7rsBczGw/k8vMHrqukjl4pNkWoRN4Vyz/U="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "secret réduit à son préfixe",
+      "secret": "whsec_",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,9DVrU6/f/7rsBczGw/k8vMHrqukjl4pNkWoRN4Vyz/U="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "secret indécodable",
+      "secret": "whsec_!!!!",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,9DVrU6/f/7rsBczGw/k8vMHrqukjl4pNkWoRN4Vyz/U="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    },
+    {
+      "name": "secret sans préfixe",
+      "secret": "c2VjcmV0LWRlLXRlc3Qtc2Fucy12YWxldXItMDEyMzQ1Njc4OQ==",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Filonite-Webhooks/1",
+        "Webhook-Id": "envoi-1",
+        "Webhook-Timestamp": "1798538400",
+        "Webhook-Signature": "v1,qa1dTFhSgw2QtF6nIW3fjyuqLNZN6L8aF4QL0S9Wulo="
+      },
+      "body": "{\"event\":{\"id\":\"0197f2a9-11d3-7e08-b6a4-7c2f9d5e3b10\",\"type\":\"webhook.test\",\"note\":\"vélo 250 €\"}}",
+      "valid": false
+    }
+  ]
+}

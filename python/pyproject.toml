@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "filonite"
+dynamic = ["version"]
+description = "L'API pour les annonces Leboncoin : recherche, radars, prix et webhooks. Service indépendant, non affilié à Leboncoin."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Filonite", email = "hello@filonite.fr" }]
+keywords = ["leboncoin", "annonces", "api", "webhooks", "filonite"]
+classifiers = ["Typing :: Typed", "Natural Language :: French"]
+dependencies = []
+
+[project.urls]
+Documentation = "https://filonite.fr/docs/bibliotheques"
+Code = "https://github.com/filonite/sdk"
+
+[tool.hatch.version]
+path = "src/filonite/_version.py"
+pattern = 'VERSION = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE"]
+
+[tool.mypy]
+strict = true

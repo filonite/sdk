@@ -1,0 +1,23 @@
+{
+  "name": "filonite",
+  "version": "0.1.0",
+  "description": "L'API pour les annonces Leboncoin : recherche, radars, prix et webhooks. Service indépendant, non affilié à Leboncoin.",
+  "keywords": ["leboncoin", "annonces", "api", "webhooks", "filonite"],
+  "homepage": "https://filonite.fr/docs/bibliotheques",
+  "bugs": { "email": "hello@filonite.fr" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filonite/sdk.git",
+    "directory": "js"
+  },
+  "license": "MIT",
+  "author": "Filonite <hello@filonite.fr>",
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=22.12" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": { "build": "tsc" },
+  "devDependencies": { "bun-types": "1.3.13", "typescript": "5.9.3" },
+  "publishConfig": { "access": "public" }
+}
