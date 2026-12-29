@@ -52,7 +52,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: npm publish --ignore-scripts ./archives/js/*.tgz
+      - run: npm stage publish --ignore-scripts ./archives/js/*.tgz
 
   pypi:
     if: startsWith(github.ref_name, 'python-v')
