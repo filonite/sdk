@@ -11,11 +11,15 @@ export const ROUTES = {
   getListingBySource: { method: "GET", path: "/listings/by-source/{source}/{externalId}", idempotency: true },
   listMonitors: { method: "GET", path: "/monitors", idempotency: false },
   createMonitor: { method: "POST", path: "/monitors", idempotency: true },
+  previewMonitor: { method: "POST", path: "/monitors/preview", idempotency: true },
   getMonitor: { method: "GET", path: "/monitors/{monitorId}", idempotency: false },
   updateMonitor: { method: "PATCH", path: "/monitors/{monitorId}", idempotency: false },
   deleteMonitor: { method: "DELETE", path: "/monitors/{monitorId}", idempotency: false },
   listMonitorEvents: { method: "GET", path: "/monitors/{monitorId}/events", idempotency: false },
   getEvent: { method: "GET", path: "/events/{eventId}", idempotency: false },
+  listIgnoredSellers: { method: "GET", path: "/ignored-sellers", idempotency: false },
+  ignoreSeller: { method: "POST", path: "/ignored-sellers", idempotency: false },
+  stopIgnoringSeller: { method: "DELETE", path: "/ignored-sellers/{ignoredSellerId}", idempotency: false },
   listWebhooks: { method: "GET", path: "/webhooks", idempotency: false },
   registerWebhook: { method: "POST", path: "/webhooks", idempotency: true },
   updateWebhook: { method: "PATCH", path: "/webhooks/{webhookId}", idempotency: false },
@@ -119,12 +123,20 @@ export type Listing = {
   sellerType: "pro" | "private" | null;
   sellerId: string | null;
   department: string | null;
+  city: string | null;
+  zipcode: string | null;
+  approximatePosition: {
+    lat: number;
+    lng: number;
+  } | null;
+  distanceKm: number | null;
   delivery: {
     carriers: string[];
     modalities: string[];
   };
   publishedAt: string | null;
   firstSeenAt: string;
+  lastSeenAt: string;
 };
 
 export type Seller = {
@@ -166,6 +178,8 @@ export type MonitorCriteria = {
   sellerType?: "pro" | "private" | null | undefined;
   sellerId?: string | null | undefined;
   departments?: string[] | null | undefined;
+  near?: string | null | undefined;
+  radiusKm?: number | null | undefined;
 };
 
 export type MonitorChanges = {
@@ -185,6 +199,8 @@ export type MonitorChanges = {
   models?: string[] | null | undefined;
   sellerType?: "pro" | "private" | null | undefined;
   departments?: string[] | null | undefined;
+  near?: string | null | undefined;
+  radiusKm?: number | null | undefined;
 };
 
 export type Monitor = {
@@ -217,6 +233,15 @@ export type LastDelivery = {
   statusCode: number | null;
   at: string | null;
 } | null;
+
+export type IgnoredSeller = {
+  id: string;
+  ignoredAt: string;
+  listing: {
+    title: string | null;
+    url: string;
+  } | null;
+};
 
 export type Event = {
   id: string;
@@ -274,6 +299,8 @@ export type SearchListingsParams = {
   sellerType?: "pro" | "private" | undefined;
   departments?: string[] | undefined;
   zipcodes?: string[] | undefined;
+  near?: string | undefined;
+  radiusKm?: number | undefined;
   surfaceMin?: number | undefined;
   surfaceMax?: number | undefined;
   roomsMin?: number | undefined;
@@ -338,6 +365,8 @@ export type ComparePricesParams = {
   sellerType?: "pro" | "private" | undefined;
   departments?: string[] | undefined;
   zipcodes?: string[] | undefined;
+  near?: string | undefined;
+  radiusKm?: number | undefined;
   surfaceMin?: number | undefined;
   surfaceMax?: number | undefined;
   roomsMin?: number | undefined;
@@ -386,6 +415,19 @@ export type CreateMonitorReply = {
   sameSellerMonitorIds: string[];
 };
 
+export type PreviewMonitorBody = {
+  criteria: MonitorCriteria;
+};
+
+export type PreviewMonitorReply = {
+  listings: Listing[];
+  period: {
+    from: string;
+    to: string;
+  };
+  unknownModels: UnknownModels;
+};
+
 export type GetMonitorReply = {
   monitor: Monitor;
 };
@@ -415,6 +457,18 @@ export type ListMonitorEventsReply = {
 
 export type GetEventReply = {
   event: Event;
+};
+
+export type ListIgnoredSellersReply = {
+  ignoredSellers: IgnoredSeller[];
+};
+
+export type IgnoreSellerBody = {
+  eventId: string;
+};
+
+export type IgnoreSellerReply = {
+  ignoredSeller: IgnoredSeller;
 };
 
 export type ListWebhooksReply = {

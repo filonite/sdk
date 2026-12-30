@@ -145,6 +145,14 @@ ListingAttributes = TypedDict(
     },
 )
 
+ListingApproximatePosition = TypedDict(
+    "ListingApproximatePosition",
+    {
+        "lat": float,
+        "lng": float,
+    },
+)
+
 ListingDelivery = TypedDict(
     "ListingDelivery",
     {
@@ -170,9 +178,14 @@ Listing = TypedDict(
         "sellerType": Literal["pro", "private"] | None,
         "sellerId": str | None,
         "department": str | None,
+        "city": str | None,
+        "zipcode": str | None,
+        "approximatePosition": ListingApproximatePosition | None,
+        "distanceKm": int | None,
         "delivery": ListingDelivery,
         "publishedAt": str | None,
         "firstSeenAt": str,
+        "lastSeenAt": str,
     },
 )
 
@@ -230,6 +243,8 @@ MonitorCriteria = TypedDict(
         "sellerType": NotRequired[Literal["pro", "private"] | None],
         "sellerId": NotRequired[str | None],
         "departments": NotRequired[list[str] | None],
+        "near": NotRequired[str | None],
+        "radiusKm": NotRequired[int | None],
     },
 )
 
@@ -252,6 +267,8 @@ MonitorChanges = TypedDict(
         "models": NotRequired[list[str] | None],
         "sellerType": NotRequired[Literal["pro", "private"] | None],
         "departments": NotRequired[list[str] | None],
+        "near": NotRequired[str | None],
+        "radiusKm": NotRequired[int | None],
     },
 )
 
@@ -304,6 +321,23 @@ ListedWebhook = TypedDict(
         "createdAt": str,
         "lastEvent": LastDelivery,
         "lastTest": LastDelivery,
+    },
+)
+
+IgnoredSellerListing = TypedDict(
+    "IgnoredSellerListing",
+    {
+        "title": str | None,
+        "url": str,
+    },
+)
+
+IgnoredSeller = TypedDict(
+    "IgnoredSeller",
+    {
+        "id": str,
+        "ignoredAt": str,
+        "listing": IgnoredSellerListing | None,
     },
 )
 
@@ -399,6 +433,8 @@ SearchListingsParams = TypedDict(
         "sellerType": NotRequired[Literal["pro", "private"]],
         "departments": NotRequired[list[str]],
         "zipcodes": NotRequired[list[str]],
+        "near": NotRequired[str],
+        "radiusKm": NotRequired[int],
         "surfaceMin": NotRequired[float],
         "surfaceMax": NotRequired[float],
         "roomsMin": NotRequired[int],
@@ -488,6 +524,8 @@ ComparePricesParams = TypedDict(
         "sellerType": NotRequired[Literal["pro", "private"]],
         "departments": NotRequired[list[str]],
         "zipcodes": NotRequired[list[str]],
+        "near": NotRequired[str],
+        "radiusKm": NotRequired[int],
         "surfaceMin": NotRequired[float],
         "surfaceMax": NotRequired[float],
         "roomsMin": NotRequired[int],
@@ -555,6 +593,30 @@ CreateMonitorReply = TypedDict(
     },
 )
 
+PreviewMonitorBody = TypedDict(
+    "PreviewMonitorBody",
+    {
+        "criteria": MonitorCriteria,
+    },
+)
+
+PreviewMonitorReplyPeriod = TypedDict(
+    "PreviewMonitorReplyPeriod",
+    {
+        "from": str,
+        "to": str,
+    },
+)
+
+PreviewMonitorReply = TypedDict(
+    "PreviewMonitorReply",
+    {
+        "listings": list[Listing],
+        "period": PreviewMonitorReplyPeriod,
+        "unknownModels": UnknownModels,
+    },
+)
+
 GetMonitorReply = TypedDict(
     "GetMonitorReply",
     {
@@ -601,6 +663,27 @@ GetEventReply = TypedDict(
     "GetEventReply",
     {
         "event": Event,
+    },
+)
+
+ListIgnoredSellersReply = TypedDict(
+    "ListIgnoredSellersReply",
+    {
+        "ignoredSellers": list[IgnoredSeller],
+    },
+)
+
+IgnoreSellerBody = TypedDict(
+    "IgnoreSellerBody",
+    {
+        "eventId": str,
+    },
+)
+
+IgnoreSellerReply = TypedDict(
+    "IgnoreSellerReply",
+    {
+        "ignoredSeller": IgnoredSeller,
     },
 )
 

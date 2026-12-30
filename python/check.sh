@@ -16,8 +16,15 @@ if [ "${1:-}" = "--fix" ]; then
   exit
 fi
 
+blocks='import pathlib, re
+found = re.findall(r"^```python\n(.*?)^```$", pathlib.Path("README.md").read_text(), re.M | re.S)
+assert len(found) > 5
+pathlib.Path("/blocks").mkdir()
+for index, code in enumerate(found):
+    pathlib.Path(f"/blocks/block_{index}.py").write_text(code)'
+
 in_python 'PYTHONPATH=src python -W error -m unittest discover -s tests' & tests=$!
-in_python "$tools && mypy src tests && MYPYPATH=src mypy ../examples/*.py && ruff check $ruff --select E,F,I,B src tests ../examples && ruff format --check $ruff src tests ../examples" & quality=$!
+in_python "$tools && mypy src tests && MYPYPATH=src mypy ../examples/*.py && python -c '$blocks' && MYPYPATH=src mypy --strict /blocks/*.py && ruff check $ruff --select E,F,I,B src tests ../examples && ruff format --check $ruff src tests ../examples" & quality=$!
 status=0
 wait "$tests" || status=1
 wait "$quality" || status=1

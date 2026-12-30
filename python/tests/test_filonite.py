@@ -177,11 +177,15 @@ class Requests(WithServer):
             "comparePrices": lambda f: f.prices.compare(categories=["velos"]),
             "listMonitors": lambda f: f.monitors.list(),
             "createMonitor": lambda f: f.monitors.create(criteria={"priceMaxCents": 100}),
+            "previewMonitor": lambda f: f.monitors.preview(criteria={"priceMaxCents": 100}),
             "getMonitor": lambda f: f.monitors.get("x1"),
             "updateMonitor": lambda f: f.monitors.update("x1", paused=True),
             "deleteMonitor": lambda f: f.monitors.delete("x1"),
             "listMonitorEvents": lambda f: f.monitors.list_events("x1"),
             "getEvent": lambda f: f.events.get("x1"),
+            "listIgnoredSellers": lambda f: f.ignored_sellers.list(),
+            "ignoreSeller": lambda f: f.ignored_sellers.add("x1"),
+            "stopIgnoringSeller": lambda f: f.ignored_sellers.remove("x1"),
             "listWebhooks": lambda f: f.webhooks.list(),
             "registerWebhook": lambda f: f.webhooks.create(url="https://exemple.fr"),
             "updateWebhook": lambda f: f.webhooks.update("x1", monitorIds=None),
@@ -202,6 +206,7 @@ class Requests(WithServer):
                 "sellerId",
                 "monitorId",
                 "eventId",
+                "ignoredSellerId",
                 "webhookId",
             ):
                 expected = expected.replace(f"{{{name}}}", "x1")

@@ -1,4 +1,5 @@
 package/LICENSE
+package/README.en.md
 package/README.md
 package/dist/client.d.ts
 package/dist/client.js

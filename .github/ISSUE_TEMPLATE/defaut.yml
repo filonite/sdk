@@ -1,0 +1,33 @@
+name: Un défaut / A bug
+description: Une bibliothèque ou un exemple ne marche pas comme prévu. A library or an example does not work as expected.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ne colle jamais ta clé ni un secret de webhook : cette page est publique.**
+        **Never paste your key or a webhook secret: this page is public.**
+  - type: dropdown
+    id: library
+    attributes:
+      label: Bibliothèque / Library
+      options:
+        - JavaScript ou TypeScript
+        - Python
+        - n8n
+        - Un exemple / An example
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: filonite 0.1.1, Node 22.12
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Ce qui arrive, et ce que tu attendais / What happens, and what you expected
+      description: Ajoute un code court et le code de l'erreur. Add a short piece of code and the error code.
+    validations:
+      required: true

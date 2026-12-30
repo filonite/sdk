@@ -6,6 +6,9 @@ export interface Listing extends IDataObject {
   priceCents: number;
   url: string;
   department: string | null;
+  city?: string | null;
+  zipcode?: string | null;
+  distanceKm?: number | null;
   category: string;
   condition: string | null;
   sellerType: string | null;
@@ -44,6 +47,9 @@ export const simpleListing = (listing: Listing): IDataObject => ({
   price: euros(listing.priceCents),
   url: listing.url,
   department: listing.department,
+  city: listing.city ?? null,
+  zipcode: listing.zipcode ?? null,
+  distanceKm: listing.distanceKm ?? null,
   category: listing.category,
   condition: listing.condition,
   sellerType: listing.sellerType,
@@ -65,6 +71,9 @@ export const simpleEvent = ({
   price: euros(priceCentsAtMatch),
   url: listing?.url ?? null,
   department: listing?.department ?? null,
+  city: listing?.city ?? null,
+  zipcode: listing?.zipcode ?? null,
+  distanceKm: listing?.distanceKm ?? null,
   category: listing?.category ?? null,
   condition: listing?.condition ?? null,
   imageUrl: listing?.imageUrls[0] ?? null,

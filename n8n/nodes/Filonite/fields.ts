@@ -123,6 +123,23 @@ const FILTERS: INodeProperties[] = [
     description: "Comma-separated. One matching model is enough.",
   },
   {
+    displayName: "Near",
+    name: "near",
+    type: "string",
+    default: "",
+    placeholder: "e.g. Villefranche-sur-Saône",
+    description:
+      "French town or postcode to search around. Set Radius too, and leave Departments out.",
+  },
+  {
+    displayName: "Radius (Km)",
+    name: "radiusKm",
+    type: "number",
+    typeOptions: { minValue: 10, maxValue: 100 },
+    default: 30,
+    description: "Approximate straight-line distance around Near",
+  },
+  {
     displayName: "Seller Type",
     name: "sellerType",
     type: "options",

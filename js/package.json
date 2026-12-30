@@ -1,6 +1,6 @@
 {
   "name": "filonite",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "L'API pour les annonces Leboncoin : recherche, radars, prix et webhooks. Service indépendant, non affilié à Leboncoin.",
   "keywords": ["leboncoin", "annonces", "api", "webhooks", "filonite"],
   "homepage": "https://filonite.fr/docs/bibliotheques",

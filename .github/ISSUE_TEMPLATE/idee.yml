@@ -1,0 +1,10 @@
+name: Une idée / An idea
+description: Un exemple ou une fonction qui te manque. An example or a feature you miss.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Ce que tu veux faire / What you want to do
+      description: Parle de ton besoin. Ne colle jamais ta clé, cette page est publique. Describe your need. Never paste your key, this page is public.
+    validations:
+      required: true

@@ -107,6 +107,12 @@ class Monitors(_Group):
         reply = self._api.send("createMonitor", body=body, idempotency_key=idempotency_key)
         return cast(api.CreateMonitorReply, reply)
 
+    def preview(
+        self, *, idempotency_key: str | None = None, **body: Unpack[api.PreviewMonitorBody]
+    ) -> api.PreviewMonitorReply:
+        reply = self._api.send("previewMonitor", body=body, idempotency_key=idempotency_key)
+        return cast(api.PreviewMonitorReply, reply)
+
     def get(self, monitor_id: str) -> api.GetMonitorReply:
         path = {"monitorId": monitor_id}
         return cast(api.GetMonitorReply, self._api.send("getMonitor", path=path))
@@ -145,6 +151,18 @@ class Monitors(_Group):
 class Events(_Group):
     def get(self, event_id: str) -> api.GetEventReply:
         return cast(api.GetEventReply, self._api.send("getEvent", path={"eventId": event_id}))
+
+
+class IgnoredSellers(_Group):
+    def list(self) -> api.ListIgnoredSellersReply:
+        return cast(api.ListIgnoredSellersReply, self._api.send("listIgnoredSellers"))
+
+    def add(self, event_id: str) -> api.IgnoreSellerReply:
+        reply = self._api.send("ignoreSeller", body={"eventId": event_id})
+        return cast(api.IgnoreSellerReply, reply)
+
+    def remove(self, ignored_seller_id: str) -> None:
+        self._api.send("stopIgnoringSeller", path={"ignoredSellerId": ignored_seller_id})
 
 
 class Webhooks(_Group):
@@ -186,6 +204,7 @@ class Filonite:
         self.prices = Prices(self._api)
         self.monitors = Monitors(self._api)
         self.events = Events(self._api)
+        self.ignored_sellers = IgnoredSellers(self._api)
         self.webhooks = Webhooks(self._api)
 
     def me(self) -> api.GetMeReply:

@@ -84,6 +84,9 @@ export class Filonite {
     create: (body: Api.CreateMonitorBody, options?: PaidCallOptions) =>
       this.#api.send<Api.CreateMonitorReply>("createMonitor", { ...options, body }),
 
+    preview: (body: Api.PreviewMonitorBody, options?: PaidCallOptions) =>
+      this.#api.send<Api.PreviewMonitorReply>("previewMonitor", { ...options, body }),
+
     get: (monitorId: string, options?: CallOptions) =>
       this.#api.send<Api.GetMonitorReply>("getMonitor", { ...options, path: { monitorId } }),
 
@@ -111,6 +114,20 @@ export class Filonite {
   readonly events = {
     get: (eventId: string, options?: CallOptions) =>
       this.#api.send<Api.GetEventReply>("getEvent", { ...options, path: { eventId } }),
+  };
+
+  readonly ignoredSellers = {
+    list: (options?: CallOptions) =>
+      this.#api.send<Api.ListIgnoredSellersReply>("listIgnoredSellers", options),
+
+    add: (eventId: string, options?: CallOptions) =>
+      this.#api.send<Api.IgnoreSellerReply>("ignoreSeller", {
+        ...options,
+        body: { eventId } satisfies Api.IgnoreSellerBody,
+      }),
+
+    remove: (ignoredSellerId: string, options?: CallOptions) =>
+      this.#api.send<void>("stopIgnoringSeller", { ...options, path: { ignoredSellerId } }),
   };
 
   readonly webhooks = {
