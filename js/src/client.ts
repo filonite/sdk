@@ -40,6 +40,11 @@ export class Filonite {
     return this.#api.send<Api.GetMeReply>("getMe", options);
   }
 
+  readonly credits = {
+    listMovements: (query: Api.ListCreditMovementsParams = {}, options?: CallOptions) =>
+      this.#api.send<Api.ListCreditMovementsReply>("listCreditMovements", { ...options, query }),
+  };
+
   readonly categories = {
     list: (options?: CallOptions) =>
       this.#api.send<Api.ListCategoriesReply>("listCategories", options),
@@ -87,6 +92,12 @@ export class Filonite {
     preview: (body: Api.PreviewMonitorBody, options?: PaidCallOptions) =>
       this.#api.send<Api.PreviewMonitorReply>("previewMonitor", { ...options, body }),
 
+    readSearchLink: (url: string, options?: CallOptions) =>
+      this.#api.send<Api.ReadSearchLinkReply>("readSearchLink", {
+        ...options,
+        body: { url } satisfies Api.ReadSearchLinkBody,
+      }),
+
     get: (monitorId: string, options?: CallOptions) =>
       this.#api.send<Api.GetMonitorReply>("getMonitor", { ...options, path: { monitorId } }),
 
@@ -112,6 +123,9 @@ export class Filonite {
   };
 
   readonly events = {
+    list: (query?: Api.ListEventsParams, options?: CallOptions) =>
+      this.#api.send<Api.ListEventsReply>("listEvents", { ...options, query }),
+
     get: (eventId: string, options?: CallOptions) =>
       this.#api.send<Api.GetEventReply>("getEvent", { ...options, path: { eventId } }),
   };
@@ -148,6 +162,23 @@ export class Filonite {
 
     test: (webhookId: string, options?: CallOptions) =>
       this.#api.send<Api.TestWebhookReply>("testWebhook", { ...options, path: { webhookId } }),
+
+    listDeliveries: (
+      webhookId: string,
+      query: Api.ListWebhookDeliveriesParams = {},
+      options?: CallOptions,
+    ) =>
+      this.#api.send<Api.ListWebhookDeliveriesReply>("listWebhookDeliveries", {
+        ...options,
+        path: { webhookId },
+        query,
+      }),
+
+    replayDelivery: (webhookId: string, deliveryId: string, options?: CallOptions) =>
+      this.#api.send<Api.ReplayWebhookDeliveryReply>("replayWebhookDelivery", {
+        ...options,
+        path: { webhookId, deliveryId },
+      }),
 
     rotateSecret: (webhookId: string, options?: CallOptions) =>
       this.#api.send<Api.RotateWebhookSecretReply>("rotateWebhookSecret", {

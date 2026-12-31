@@ -25,7 +25,7 @@ LASTING_CODES = {
     "SEARCH_DEGRADED",
     "MONITOR_CAPACITY_REACHED",
 }
-REPEATABLE_POSTS = {"resolveSeller", "createMonitor"}
+REPEATABLE_POSTS = {"resolveSeller", "readSearchLink", "createMonitor"}
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

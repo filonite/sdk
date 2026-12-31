@@ -24,6 +24,14 @@ class _Group:
         self._api = transport
 
 
+class Credits(_Group):
+    def list_movements(
+        self, **query: Unpack[api.ListCreditMovementsParams]
+    ) -> api.ListCreditMovementsReply:
+        reply = self._api.send("listCreditMovements", query=query)
+        return cast(api.ListCreditMovementsReply, reply)
+
+
 class Categories(_Group):
     def list(self) -> api.ListCategoriesReply:
         return cast(api.ListCategoriesReply, self._api.send("listCategories"))
@@ -113,6 +121,10 @@ class Monitors(_Group):
         reply = self._api.send("previewMonitor", body=body, idempotency_key=idempotency_key)
         return cast(api.PreviewMonitorReply, reply)
 
+    def read_search_link(self, url: str) -> api.ReadSearchLinkReply:
+        reply = self._api.send("readSearchLink", body={"url": url})
+        return cast(api.ReadSearchLinkReply, reply)
+
     def get(self, monitor_id: str) -> api.GetMonitorReply:
         path = {"monitorId": monitor_id}
         return cast(api.GetMonitorReply, self._api.send("getMonitor", path=path))
@@ -149,6 +161,9 @@ class Monitors(_Group):
 
 
 class Events(_Group):
+    def list(self, **query: Unpack[api.ListEventsParams]) -> api.ListEventsReply:
+        return cast(api.ListEventsReply, self._api.send("listEvents", query=query))
+
     def get(self, event_id: str) -> api.GetEventReply:
         return cast(api.GetEventReply, self._api.send("getEvent", path={"eventId": event_id}))
 
@@ -188,6 +203,18 @@ class Webhooks(_Group):
         reply = self._api.send("testWebhook", path={"webhookId": webhook_id})
         return cast(api.TestWebhookReply, reply)
 
+    def list_deliveries(
+        self, webhook_id: str, **query: Unpack[api.ListWebhookDeliveriesParams]
+    ) -> api.ListWebhookDeliveriesReply:
+        path = {"webhookId": webhook_id}
+        reply = self._api.send("listWebhookDeliveries", path=path, query=query)
+        return cast(api.ListWebhookDeliveriesReply, reply)
+
+    def replay_delivery(self, webhook_id: str, delivery_id: str) -> api.ReplayWebhookDeliveryReply:
+        path = {"webhookId": webhook_id, "deliveryId": delivery_id}
+        reply = self._api.send("replayWebhookDelivery", path=path)
+        return cast(api.ReplayWebhookDeliveryReply, reply)
+
     def rotate_secret(self, webhook_id: str) -> api.RotateWebhookSecretReply:
         reply = self._api.send("rotateWebhookSecret", path={"webhookId": webhook_id})
         return cast(api.RotateWebhookSecretReply, reply)
@@ -198,6 +225,7 @@ class Filonite:
         self, api_key: str | None = None, *, timeout: float = 30.0, base_url: str = BASE_URL
     ) -> None:
         self._api = Transport(api_key, timeout=timeout, base_url=base_url)
+        self.credits = Credits(self._api)
         self.categories = Categories(self._api)
         self.listings = Listings(self._api)
         self.sellers = Sellers(self._api)

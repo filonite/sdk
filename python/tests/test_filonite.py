@@ -168,6 +168,7 @@ class Requests(WithServer):
     def test_toutes_les_routes(self) -> None:
         calls: dict[str, Callable[[Filonite], Any]] = {
             "getMe": lambda f: f.me(),
+            "listCreditMovements": lambda f: f.credits.list_movements(limit=10),
             "listCategories": lambda f: f.categories.list(),
             "searchListings": lambda f: f.listings.search(categories=["velos"]),
             "getListing": lambda f: f.listings.get("x1"),
@@ -178,10 +179,14 @@ class Requests(WithServer):
             "listMonitors": lambda f: f.monitors.list(),
             "createMonitor": lambda f: f.monitors.create(criteria={"priceMaxCents": 100}),
             "previewMonitor": lambda f: f.monitors.preview(criteria={"priceMaxCents": 100}),
+            "readSearchLink": lambda f: f.monitors.read_search_link(
+                "https://www.leboncoin.fr/recherche?text=velo"
+            ),
             "getMonitor": lambda f: f.monitors.get("x1"),
             "updateMonitor": lambda f: f.monitors.update("x1", paused=True),
             "deleteMonitor": lambda f: f.monitors.delete("x1"),
             "listMonitorEvents": lambda f: f.monitors.list_events("x1"),
+            "listEvents": lambda f: f.events.list(),
             "getEvent": lambda f: f.events.get("x1"),
             "listIgnoredSellers": lambda f: f.ignored_sellers.list(),
             "ignoreSeller": lambda f: f.ignored_sellers.add("x1"),
@@ -191,6 +196,8 @@ class Requests(WithServer):
             "updateWebhook": lambda f: f.webhooks.update("x1", monitorIds=None),
             "deleteWebhook": lambda f: f.webhooks.delete("x1"),
             "testWebhook": lambda f: f.webhooks.test("x1"),
+            "listWebhookDeliveries": lambda f: f.webhooks.list_deliveries("x1", limit=10),
+            "replayWebhookDelivery": lambda f: f.webhooks.replay_delivery("x1", "x1"),
             "rotateWebhookSecret": lambda f: f.webhooks.rotate_secret("x1"),
         }
         self.assertEqual(set(calls), set(ROUTES))
@@ -208,6 +215,7 @@ class Requests(WithServer):
                 "eventId",
                 "ignoredSellerId",
                 "webhookId",
+                "deliveryId",
             ):
                 expected = expected.replace(f"{{{name}}}", "x1")
             self.assertEqual(

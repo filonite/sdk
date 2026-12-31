@@ -34,7 +34,7 @@ const LASTING_CODES = [
   "SEARCH_DEGRADED",
   "MONITOR_CAPACITY_REACHED",
 ];
-const REPEATABLE_POSTS: readonly RouteId[] = ["resolveSeller", "createMonitor"];
+const REPEATABLE_POSTS: readonly RouteId[] = ["resolveSeller", "readSearchLink", "createMonitor"];
 
 const isLost = (status: number) =>
   status === 500 || status === 502 || status === 504 || (status >= 520 && status <= 527);
